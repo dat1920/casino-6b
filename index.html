@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<title>CASINO-6B | DATBEE001</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<style>
+:root {
+  --primary:#1e73be;
+  --gold:#f5c542;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:"Segoe UI",Arial,sans-serif;
+  background:#f4f6f9;
+  color:#222;
+}
+
+/* ===== HEADER ===== */
+header{
+  background:var(--primary);
+  color:#fff;
+  padding:12px 24px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.logo{
+  font-size:28px;
+  font-weight:800;
+}
+.auth span{
+  margin-right:15px;
+  font-weight:600;
+}
+.auth button{
+  margin-left:6px;
+  padding:6px 12px;
+  border:none;
+  border-radius:6px;
+  font-weight:600;
+  cursor:pointer;
+}
+.login{background:#fff}
+.register{background:var(--gold)}
+
+/* ===== NAV ===== */
+nav{
+  background:#fff;
+  border-bottom:1px solid #ddd;
+}
+nav ul{
+  list-style:none;
+  display:flex;
+  gap:20px;
+  margin:0;
+  padding:0 20px;
+}
+nav li{
+  padding:14px 0;
+  cursor:pointer;
+  font-weight:600;
+  color:var(--primary);
+}
+nav li.active{
+  border-bottom:3px solid var(--primary);
+}
+
+/* ===== BANNER ===== */
+.banner{
+  background:linear-gradient(135deg,#eaf3ff,#fff);
+  padding:40px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.banner h1{
+  font-size:36px;
+  color:var(--primary);
+}
+
+/* ===== SECTION ===== */
+.section{
+  padding:30px 20px;
+  max-width:1200px;
+  margin:auto;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:20px;
+}
+.card{
+  background:#fff;
+  border-radius:12px;
+  box-shadow:0 4px 12px rgba(0,0,0,.08);
+  padding:20px;
+  text-align:center;
+  cursor:pointer;
+  transition:transform .2s;
+}
+.card:hover{
+  transform:translateY(-4px);
+}
+.card .icon{
+  font-size:48px;
+  margin-bottom:10px;
+}
+
+/* ===== GAME AREA ===== */
+#gameArea{
+  display:none;
+  background:#fff;
+  border-radius:12px;
+  padding:30px;
+  box-shadow:0 4px 12px rgba(0,0,0,.1);
+}
+
+/* ===== FOOTER ===== */
+footer{
+  background:#0b1c2d;
+  color:#ccc;
+  padding:20px;
+  text-align:center;
+  font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">DATBEE001</div>
+  <div class="auth">
+    <span>Số dư: <b id="balance">1,000</b> xu</span>
+    <button class="login">Đăng nhập</button>
+    <button class="register">Đăng ký</button>
+  </div>
+</header>
+
+<nav>
+<ul id="menu">
+  <li class="active" data-game="Casino">Casino</li>
+  <li data-game="Thể thao">Thể thao</li>
+  <li data-game="Nổ hũ">Nổ hũ</li>
+  <li data-game="Game bài">Game bài</li>
+  <li data-game="Bắn cá">Bắn cá</li>
+  <li data-game="Đá gà">Đá gà</li>
+  <li data-game="Xổ số">Xổ số</li>
+  <li data-game="Tin tức">Tin tức</li>
+</ul>
+</nav>
+
+<div class="banner">
+  <div>
+    <h1>CASINO-6B</h1>
+  </div>
+  <div style="font-size:120px">🎰</div>
+</div>
+
+<div class="section" id="home">
+  <h2>Danh mục trò chơi</h2>
+  <div class="grid">
+    <div class="card" onclick="openGame('Casino')"><div class="icon">🎰</div>Casino</div>
+    <div class="card" onclick="openGame('Thể thao')"><div class="icon">⚽</div>Thể thao</div>
+    <div class="card" onclick="openGame('Nổ hũ')"><div class="icon">💰</div>Nổ hũ</div>
+    <div class="card" onclick="openGame('Game bài')"><div class="icon">🃏</div>Game bài</div>
+    <div class="card" onclick="openGame('Bắn cá')"><div class="icon">🐟</div>Bắn cá</div>
+    <div class="card" onclick="openGame('Đá gà')"><div class="icon">🐓</div>Đá gà</div>
+    <div class="card" onclick="openGame('Xổ số')"><div class="icon">🎟️</div>Xổ số</div>
+  </div>
+</div>
+
+<div class="section" id="gameArea">
+  <h2 id="gameTitle"></h2>
+  <p>
+    Bạn đang truy cập vào khu vực <b id="gameName"></b>.  
+    <br>Người chơi có thể theo dõi số dư, lựa chọn trò chơi và quay lại trang chính.
+  </p>
+  <button onclick="backHome()">⬅ Quay lại danh mục</button>
+</div>
+
+<footer>
+© 2026 CASINO-6B • DATBEE001
+</footer>
+
+<script>
+const home = document.getElementById("home");
+const gameArea = document.getElementById("gameArea");
+const gameTitle = document.getElementById("gameTitle");
+const gameName = document.getElementById("gameName");
+
+function openGame(name){
+  home.style.display="none";
+  gameArea.style.display="block";
+  gameTitle.innerText = name;
+  gameName.innerText = name;
+}
+
+function backHome(){
+  gameArea.style.display="none";
+  home.style.display="block";
+}
+
+document.querySelectorAll("#menu li").forEach(item=>{
+  item.onclick = ()=>{
+    document.querySelectorAll("#menu li").forEach(i=>i.classList.remove("active"));
+    item.classList.add("active");
+    openGame(item.dataset.game);
+  }
+});
+</script>
+
+</body>
+</html>
